@@ -50,7 +50,6 @@ To rerun the notebook, also install `scikit-learn`, `matplotlib` and `jupyter`.
 
 ## Limitations
 
+- The 99.16% test accuracy is measured on MNIST test images. On digits drawn in the live demo, the model is not that good: it is noticeably less reliable, and I have not measured its accuracy there.
+- A plain fully connected network treats the 784 pixels as unrelated inputs, so it is sensitive to the position, size and thickness of the digit. The app crops, rescales and centers the drawing to help, but this does not fully fix the problem. Convolutional networks handle this much better.
 - The model only knows the digits 1 and 2, so any other digit will still be classified as one of them, sometimes with high confidence.
-- A plain fully connected network is sensitive to the position, size and thickness of the digit. Hand-drawn digits will be classified less accurately than the MNIST test set.
-
-
