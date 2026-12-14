@@ -1,6 +1,10 @@
 # MNIST 1 vs 2: neural network from scratch
 
-A 2-layer neural network built with only NumPy (no PyTorch or TensorFlow) that classifies handwritten digits 1 vs 2 from MNIST.
+A 2-layer neural network built with only NumPy (no PyTorch or TensorFlow) that classifies handwritten digits 1 vs 2 from MNIST, with a Streamlit app where you can draw a digit and get a prediction.
+
+**Live demo: https://mnist-1-vs-2.streamlit.app/**
+
+The app may need a moment to wake up if nobody has used it recently.
 
 ## Architecture
 
@@ -8,7 +12,12 @@ A 2-layer neural network built with only NumPy (no PyTorch or TensorFlow) that c
 
 - Loss: binary cross-entropy
 - Training: gradient descent, learning rate 0.1, 1000 iterations
-- Forward pass, backward pass and parameter updates written by hand and vectorized
+- Initialization: small random weights (scaled by 0.01), zero biases
+- Forward pass, backward pass and parameter updates are written by hand and vectorized
+
+## Data
+
+MNIST, filtered to the digits 1 and 2 (14,867 images). Pixels are scaled to 0-1, and the data is split 80/20 into train (11,893) and test (2,974) sets, keeping the same 1/2 ratio in both.
 
 ## Results
 
@@ -17,10 +26,33 @@ A 2-layer neural network built with only NumPy (no PyTorch or TensorFlow) that c
 | Train | 99.26% |
 | Test | 99.16% |
 
-## Run it
+The train and test accuracies are close, so the model is not overfitting.
 
-Install the requirements with `pip install -r requirements.txt`, then start the drawing app with `streamlit run app.py`. The training code is in `notebooks/main.ipynb`.
+## How the app works
+
+The drawing is cropped to the digit, scaled to fit a 20x20 box, and centered in a 28x28 image, the same way MNIST digits are laid out. The 784 pixel values then go through the saved network (`model.npz`) to produce the probability that the digit is a 2.
+
+## Project structure
+
+- `app.py`: the Streamlit drawing app
+- `model.npz`: trained weights (W1, b1, W2, b2)
+- `notebooks/main.ipynb`: data preparation, the network, training and evaluation
+- `requirements.txt`: dependencies for the app
+
+## Run it locally
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To rerun the notebook, also install `scikit-learn`, `matplotlib` and `jupyter`.
 
 ## Limitations
 
-The model only knows the digits 1 and 2, so any other digit will still be classified as one of them. A plain fully connected network is also sensitive to the position and thickness of the digit.
+- The model only knows the digits 1 and 2, so any other digit will still be classified as one of them, sometimes with high confidence.
+- A plain fully connected network is sensitive to the position, size and thickness of the digit. Hand-drawn digits will be classified less accurately than the MNIST test set.
+
+## Next
+
+A cat vs dog image classifier using a CNN.
