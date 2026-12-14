@@ -53,6 +53,4 @@ To rerun the notebook, also install `scikit-learn`, `matplotlib` and `jupyter`.
 - The model only knows the digits 1 and 2, so any other digit will still be classified as one of them, sometimes with high confidence.
 - A plain fully connected network is sensitive to the position, size and thickness of the digit. Hand-drawn digits will be classified less accurately than the MNIST test set.
 
-## Next
 
-A cat vs dog image classifier using a CNN.
